@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumni Meet 2027 | Department of Economics, Tripura University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-light: #1a3c5e;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 41, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #b45309;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 41, 66, 0.92), rgba(26, 60, 94, 0.85)),
+                  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 100px 0 90px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin-bottom: 14px;
+    }
+
+    .hero-dept {
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: #e2e8f0;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      margin-bottom: 34px;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Info Grid (Schedule & Venue) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .schedule-list {
+      list-style: none;
+    }
+
+    .schedule-list li {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .schedule-list li:last-child {
+      border-bottom: none;
+    }
+
+    .time {
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 95px;
+    }
+
+    /* Registration Form */
+    .rsvp-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    input, select, textarea {
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Community Impact / Activities */
+    .impact-card {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 36px;
+      overflow: hidden;
+    }
+
+    .impact-card h3 {
+      color: #ffffff;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .impact-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .impact-card p {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .impact-placeholder {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    /* Gallery & Archives */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-thumb {
+      height: 170px;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .year-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .gallery-body {
+      padding: 18px;
+    }
+
+    .gallery-body h4 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .gallery-body p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Archive Chips */
+    .archive-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .archive-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+
+    .archive-chip:hover {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      color: #92400e;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 44px 0 32px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer .footer-title {
+      font-family: 'Playfair Display', serif;
+      color: #ffffff;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    footer .credit {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .form-grid, .impact-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-title">Alumni Meet 2027</span>
+        <span class="brand-sub">Dept. of Economics, Tripura University</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#schedule">Schedule & Venue</a></li>
+        <li><a href="#gallery">Photo Gallery</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#archives">Archives</a></li>
+        <li><a href="#register" class="btn btn-primary">Register Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <span class="hero-badge">Annual Homecoming</span>
+      <h1>Alumni Meet 2027</h1>
+      <p class="hero-dept">Department of Economics, Tripura University</p>
+      <div class="hero-meta">
+        <span><strong>Date:</strong> 10th January, 2027</span>
+        <span><strong>Venue:</strong> Tripura University Campus, Suryamaninagar</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#register" class="btn btn-primary">Confirm Your Attendance</a>
+        <a href="#gallery" class="btn btn-outline">View Past Memories</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule & Venue -->
+  <section id="schedule">
+    <div class="container">
+      <div class="section-header">
+        <h2>Schedule & Venue</h2>
+        <p>Join fellow alumni, faculty members, and students for a day of reconnection, reflection, and celebration.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Event Schedule</h3>
+          <ul class="schedule-list">
+            <li><span class="time">09:30 AM</span> <span>Registration & Welcome Tea</span></li>
+            <li><span class="time">10:30 AM</span> <span>Inaugural Session & Welcome Address</span></li>
+            <li><span class="time">12:00 PM</span> <span>Alumni Interaction & Reminiscence</span></li>
+            <li><span class="time">01:30 PM</span> <span>Group Photograph & Community Lunch</span></li>
+            <li><span class="time">03:00 PM</span> <span>Cultural Program & General Body Meeting</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Venue Details</h3>
+          <p style="margin-bottom: 14px;">
+            <strong>Department of Economics</strong><br />
+            Tripura University (A Central University)<br />
+            Suryamaninagar, Agartala, Tripura – 799022
+          </p>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;">
+            Located approximately 10 km south of Agartala city center. Campus parking and directional signage will be available from the main gate.
+          </p>
+          <a href="https://maps.google.com/?q=Tripura+University+Suryamaninagar" target="_blank" rel="noopener" class="btn btn-primary">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration / RSVP -->
+  <section id="register" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Let Us Know If You'll Be Attending</h2>
+        <p>Please complete the registration form below to help us plan seating, hospitality, and mementos.</p>
+      </div>
+      <div class="rsvp-box">
+        <form id="rsvpForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" required placeholder="e.g., Manojit Debnath" />
+            </div>
+            <div class="form-group">
+              <label for="batch">Passing Year / Batch *</label>
+              <input type="text" id="batch" required placeholder="e.g., 1999 / 2005" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp *</label>
+              <input type="tel" id="phone" required placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div class="form-group full">
+              <label for="attendance">Will you attend?</label>
+              <select id="attendance">
+                <option value="yes">Yes, I will be attending</option>
+                <option value="family">Yes, attending with family</option>
+                <option value="maybe">Tentative — will confirm soon</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="notes">Current Organization / Message (Optional)</label>
+              <textarea id="notes" rows="3" placeholder="Share your current role or a note for your batchmates..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">Submit Registration</button>
+          <div id="formStatus" class="form-status">Thank you! Your registration for Alumni Meet 2027 has been recorded.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Photo Galleries -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2>Photo Galleries</h2>
+        <p>Highlights and group memories from our recent alumni gatherings.</p>
+      </div>
+      <div class="gallery-grid">
+        <a href="#" class="gallery-card">
+          <div class="gallery-thumb">
+            <span>Add 2026 Group Photo</span>
+            <span class="year-pill">2026</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Alumni Meet 2026</h4>
+            <p>View photos from the 8th Alumni Meet celebration.</p>
+          </div>
+        </a>
+        <a href="#" class="gallery-card">
+          <div class="gallery-thumb">
+            <span>Add 2025 Group Photo</span>
+            <span class="year-pill">2025</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Alumni Meet 2025</h4>
+            <p>Reunion moments and departmental interactions.</p>
+          </div>
+        </a>
+        <a href="#" class="gallery-card">
+          <div class="gallery-thumb">
+            <span>Add 2024 Group Photo</span>
+            <span class="year-pill">2024</span>
+          </div>
+          <div class="gallery-body">
+            <h4>Alumni Meet 2024</h4>
+            <p>Memories from the 2024 annual alumni gathering.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alumni Activities (2024 Flood Relief) -->
+  <section id="activities" class="section-alt">
+    <div class="container">
+      <div class="impact-card">
+        <div>
+          <span class="impact-tag">Community Outreach • 2024</span>
+          <h3>Relief Distribution to Flood-Stricken Families</h3>
+          <p>
+            Standing together beyond the campus, alumni of the Department of Economics organized and delivered essential relief supplies to flood-affected families in <strong>Silagati of Kakraban Block under Gomati District</strong>.
+          </p>
+          <a href="#" class="btn btn-primary">View Relief Drive Photos</a>
+        </div>
+        <div class="impact-placeholder">
+          Replace this box with a photo from the Silagati, Kakraban Block relief distribution drive.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Archives & Souvenirs -->
+  <section id="archives">
+    <div class="container">
+      <div class="section-header">
+        <h2>Heritage Archives & Souvenirs</h2>
+        <p>Explore decades of memories from past Alumni Meets, Departmental Picnics, and published Souvenirs.</p>
+      </div>
+
+      <div class="archive-list">
+        <a href="#" class="archive-chip">Alumni Meet 2007</a>
+        <a href="#" class="archive-chip">Alumni Meet 2005</a>
+        <a href="#" class="archive-chip">Alumni Meet 2004</a>
+        <a href="#" class="archive-chip">Alumni Meet 2003</a>
+        <a href="#" class="archive-chip">Alumni Meet 2002</a>
+        <a href="#" class="archive-chip">Departmental Picnic 2000</a>
+        <a href="#" class="archive-chip">Departmental Picnic 1999</a>
+        <a href="#" class="archive-chip" style="border-color: var(--gold); font-weight: 600;">Souvenirs Published in Different Years</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-title">Department of Economics Alumni Association</div>
+      <p>Tripura University • Alumni Meet 2027</p>
+      <div class="credit">
+        Developed by <strong>@Manojit Debnath</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
